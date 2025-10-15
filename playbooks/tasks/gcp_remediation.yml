@@ -1,0 +1,3 @@
+- name: GCP remediation placeholder - restart instance or call Cloud Function
+  debug:
+    msg: "GCP: Would restart instance or invoke healing Cloud Function for {{ service_name }} (mode={{ mode }})"

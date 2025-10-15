@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<joblist>
+  <job>
+    <name>Run Self-Healing Playbook</name>
+    <description>Triggers Ansible self_healing.yml with environment variables from alert webhook</description>
+    <context>
+      <project>SelfHealing</project>
+    </context>
+    <sequence keepgoing="false" strategy="node-first">
+      <command>
+        <exec>ansible-playbook /var/ansible/playbooks/self_healing.yml -e "@/var/ansible/playbooks/vars.yml" -e "incident_id=${option.incident_id}" -e "alert_name=${option.alert_name}" -e "cloud_provider=${option.cloud_provider}" -e "service_name=${option.service_name}" -e "alert_severity=${option.alert_severity}"</exec>
+      </command>
+    </sequence>
+    <options>
+      <option name="incident_id" required="true"/>
+      <option name="alert_name" required="true"/>
+      <option name="cloud_provider" required="false" default="K8S"/>
+      <option name="service_name" required="true"/>
+      <option name="alert_severity" required="true" default="warning"/>
+    </options>
+  </job>
+</joblist>

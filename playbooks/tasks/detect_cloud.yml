@@ -1,0 +1,3 @@
+- name: Determine cloud provider (if not provided)
+  set_fact:
+    cloud_provider: "{{ cloud_provider | default('K8S') }}"

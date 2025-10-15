@@ -1,0 +1,8 @@
+- name: Postcheck - verify deployment rollout (k8s)
+  shell: kubectl rollout status deploy/{{ service_name }} -n {{ service_name }} --timeout=120s || true
+  register: rollout_status
+  ignore_errors: true
+
+- name: Report postcheck result
+  debug:
+    msg: "Rollout check output: {{ rollout_status.stdout | default('none') }}"

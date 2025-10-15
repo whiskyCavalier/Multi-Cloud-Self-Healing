@@ -1,0 +1,9 @@
+---
+name: restart_pods
+runner_type: local-shell-cmd
+description: Restart CrashLoopBackOff pods (dryrun safe)
+enabled: true
+entry_point: scripts/restart_pods.sh
+parameters:
+  service_name:
+    required: true

@@ -1,0 +1,4 @@
+# Example variables - update before running
+pushgateway_url: http://pushgateway.example:9091
+slack_webhook: https://hooks.slack.com/services/XXX/YYY/ZZZ
+mode: dryrun

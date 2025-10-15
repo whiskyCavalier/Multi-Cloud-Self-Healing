@@ -1,0 +1,13 @@
+- name: Simulated: list crashloop pods (dryrun friendly)
+  shell: kubectl get pods -n {{ service_name }} --no-headers || true
+  register: pods_output
+
+- name: If CrashLoopBackOff detected, delete pods to restart (dryrun prints commands)
+  debug:
+    msg: "Would delete pods with CrashLoopBackOff in namespace {{ service_name }}: {{ pods_output.stdout_lines }}"
+  when: mode == 'dryrun'
+
+- name: Delete pods (auto)
+  shell: |
+    kubectl get pods -n {{ service_name }} --no-headers | awk '/CrashLoopBackOff/ {print $1}' | xargs -r kubectl delete pod -n {{ service_name }}
+  when: mode == 'auto'

@@ -1,0 +1,23 @@
+- name: Load decision rules
+  set_fact:
+    decision_rules: "{{ lookup('file','decision_rules.yml') | from_yaml }}"
+
+- name: Evaluate rules (simple evaluator)
+  set_fact:
+    chosen_action: >-
+      {% for r in decision_rules.rules %}
+      {% if (alert_name is defined and (r.condition | regex_search(alert_name))) or (r.condition is defined and (r.condition in "")) %}
+      {{ r.action }}
+      {% break %}
+      {% endif %}
+      {% endfor %}
+  when: decision_rules is defined
+
+- name: Map chosen_action to remediation file
+  set_fact:
+    remediation_task_file: >-
+      {% if chosen_action == 'restart_pods' %} tasks/k8s_remediation.yml
+      {% elif chosen_action == 'scale_up' %} tasks/scale_common.yml
+      {% elif chosen_action == 'failover_db' %} tasks/db_failover.yml
+      {% else %} tasks/unknown.yml
+      {% endif %}

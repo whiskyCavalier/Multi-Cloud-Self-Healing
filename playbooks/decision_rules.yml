@@ -1,0 +1,13 @@
+rules:
+  - name: HighCPU_Autoscale
+    condition: "alert_name == 'HighCPU' and severity == 'critical'"
+    action: scale_up
+    confidence: 0.9
+  - name: PodCrashLoop_Restart
+    condition: "alert_name == 'PodCrashLoop'"
+    action: restart_pods
+    confidence: 0.95
+  - name: DBConn_Failover
+    condition: "alert_name == 'DatabaseConnectionTimeout'"
+    action: failover_db
+    confidence: 0.9

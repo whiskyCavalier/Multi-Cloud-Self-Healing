@@ -1,0 +1,16 @@
+- name: Compose slack payload
+  set_fact:
+    slack_payload: '{{ {"text": "Incident {{ incident_id }} - {{ alert_name }} - mode {{ mode }} - remediation {{ remediation_task_file }}"} }}'
+
+- name: Post to Slack (dryrun shows payload)
+  debug:
+    msg: "Slack payload: {{ slack_payload }}"
+  when: mode == 'dryrun'
+
+- name: Post to Slack (live)
+  uri:
+    url: "{{ slack_webhook }}"
+    method: POST
+    body: "{{ slack_payload }}"
+    body_format: json
+  when: mode != 'dryrun' and slack_webhook is defined

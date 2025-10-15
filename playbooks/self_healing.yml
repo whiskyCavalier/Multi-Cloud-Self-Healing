@@ -1,0 +1,38 @@
+---
+- name: Universal Self-Healing Playbook (controller)
+  hosts: localhost
+  gather_facts: false
+  vars_files:
+    - vars.yml
+  vars:
+    mode: "{{ mode | default('dryrun') }}"   # dryrun | confirm | auto
+  tasks:
+    - name: Log incoming alert (simulated)
+      debug:
+        msg: "Incident={{ incident_id }} ALERT={{ alert_name }} CLOUD={{ cloud_provider }} SERVICE={{ service_name }} SEV={{ alert_severity }}"
+
+    - name: Run preflight checks
+      include_tasks: tasks/preflight.yml
+
+    - name: Detect cloud if not provided
+      include_tasks: tasks/detect_cloud.yml
+
+    - name: Decision engine - choose remediation
+      include_tasks: tasks/decision_engine.yml
+
+    - name: Execute chosen remediation
+      include_tasks: "{{ remediation_task_file }}"
+
+    - name: Run postcheck
+      include_tasks: tasks/postcheck.yml
+
+    - name: Push metric to Pushgateway (if configured)
+      uri:
+        url: "{{ pushgateway_url | default(omit) }}/metrics/job/self_healing/instance/{{ inventory_hostname }}"
+        method: POST
+        body: "{{ push_metric_payload | default('{}') }}"
+        status_code: [200,202,204]
+      when: pushgateway_url is defined and mode != 'dryrun'
+
+    - name: Notify Slack (handler)
+      include_tasks: handlers/notify_slack.yml

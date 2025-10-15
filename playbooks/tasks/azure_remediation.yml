@@ -1,0 +1,3 @@
+- name: Azure remediation placeholder - restart VM or scale app service
+  debug:
+    msg: "Azure: Would restart VM or scale App Service for {{ service_name }} (mode={{ mode }})"

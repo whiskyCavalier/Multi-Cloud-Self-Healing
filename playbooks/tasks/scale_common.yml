@@ -1,0 +1,4 @@
+- name: Scale up deployment (k8s example)
+  debug:
+    msg: "Would scale deployment {{ service_name }} +1 replica (mode={{ mode }})"
+  when: mode == 'dryrun'

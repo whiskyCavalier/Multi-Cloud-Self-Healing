@@ -1,0 +1,9 @@
+[SIMULATION] Starting dry-run simulation for Incident=INC-12345
+[SIMULATION] Alert: PodCrashLoop | Service: frontend | Cloud: K8S | Severity: critical
+[SIMULATION] Preflight checks passed (dryrun mode)
+[SIMULATION] Decision engine matched rule: PodCrashLoop -> restart_pods (confidence 0.95)
+[SIMULATION] Would delete pods with CrashLoopBackOff in namespace frontend: ['frontend-abc-123 CrashLoopBackOff', 'frontend-xyz-456 CrashLoopBackOff']
+[SIMULATION] Postcheck: rollout status: would wait for rollout to complete
+[SIMULATION] Slack payload (dryrun): Incident INC-12345 - PodCrashLoop - mode dryrun - remediation tasks/k8s_remediation.yml
+[SIMULATION] Pushgateway: skipped in dryrun
+[SIMULATION] Simulation complete: no changes made

@@ -1,0 +1,13 @@
+- name: Preflight - verify mode and required env vars
+  fail:
+    msg: "Missing required env: INCIDENT_ID or SERVICE_NAME"
+  when: incident_id is not defined or service_name is not defined
+
+- name: Preflight - check pushgateway reachable (skip if not configured)
+  uri:
+    url: "{{ pushgateway_url }}"
+    method: GET
+    status_code: 200
+  register: pg_check
+  ignore_errors: true
+  when: pushgateway_url is defined and mode != 'dryrun'

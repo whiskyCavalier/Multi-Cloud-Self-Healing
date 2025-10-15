@@ -1,0 +1,3 @@
+- name: AWS remediation placeholder - restart EC2 or trigger Lambda
+  debug:
+    msg: "AWS: Would restart EC2 instances or invoke healing Lambda for {{ service_name }} (mode={{ mode }})"

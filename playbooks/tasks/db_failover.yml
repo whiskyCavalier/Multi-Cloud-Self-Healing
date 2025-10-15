@@ -1,0 +1,3 @@
+- name: Simulate DB failover step (placeholder)
+  debug:
+    msg: "Would trigger DB failover for {{ service_name }} (mode={{ mode }})"
